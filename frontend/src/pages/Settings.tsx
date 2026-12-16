@@ -1,6 +1,6 @@
 import { useDialogStore } from '../store/dialogStore';
 import { useState, useEffect } from 'react';
-import { Save, Store, Receipt, Calculator, Keyboard } from 'lucide-react';
+import { Save, Store, Receipt, Calculator, Keyboard, Database, Download } from 'lucide-react';
 import api from '../api/axios';
 import { useSettingsStore } from '../store/settingsStore';
 
@@ -8,6 +8,7 @@ const Settings = () => {
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [downloadingBackup, setDownloadingBackup] = useState(false);
   const [printers, setPrinters] = useState<any[]>([]);
 
   const { fetchSettings } = useSettingsStore();
@@ -80,6 +81,26 @@ const Settings = () => {
       useDialogStore.getState().alert('Message', 'Failed to save settings');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleDownloadBackup = async () => {
+    setDownloadingBackup(true);
+    try {
+      const res = await api.get('/settings/backup', { responseType: 'blob' });
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/sql' }));
+      const link = document.createElement('a');
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      link.href = url;
+      link.setAttribute('download', `pos_backup_${timestamp}.sql`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      useDialogStore.getState().alert('Error', 'Failed to download SQL backup (Admin access required)');
+    } finally {
+      setDownloadingBackup(false);
     }
   };
 
@@ -226,6 +247,28 @@ const Settings = () => {
               <label className="block text-sm font-medium mb-1">Currency Symbol</label>
               <input type="text" name="currency_symbol" value={settings.currency_symbol || '$'} onChange={handleChange} className="w-full h-10 px-3 rounded-md border bg-background" />
             </div>
+          </div>
+        </div>
+
+        {/* Database Backup */}
+        <div className="border bg-card rounded-xl p-6 shadow-sm md:col-span-2">
+          <div className="flex items-center gap-2 border-b pb-3 mb-4">
+            <Database className="h-5 w-5 text-primary" />
+            <h2 className="text-lg font-semibold">Database Backup</h2>
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm text-muted-foreground">
+              Download a full SQL backup of your POS database (tables and data) for safekeeping or migration.
+            </p>
+            <button
+              type="button"
+              onClick={handleDownloadBackup}
+              disabled={downloadingBackup}
+              className="flex items-center justify-center bg-secondary text-secondary-foreground border px-5 py-2.5 rounded-md hover:bg-secondary/80 transition-colors font-medium shrink-0 disabled:opacity-50"
+            >
+              <Download className="h-4 w-4 mr-2" />
+              {downloadingBackup ? 'Generating Backup...' : 'Download SQL Backup'}
+            </button>
           </div>
         </div>
       </div>

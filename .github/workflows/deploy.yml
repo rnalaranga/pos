@@ -1,0 +1,54 @@
+name: Deploy POS to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            set -e
+            cd /var/www/pos
+
+            # Discard any accidental local lockfile/config conflicts and pull latest main
+            git fetch origin main
+            git reset --hard origin/main
+
+            if [ -f "docker-compose.yml" ]; then
+              if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+                docker compose up -d --build
+              else
+                docker-compose up -d --build
+              fi
+            else
+              # Backend build & PM2 restart
+              cd /var/www/pos/backend
+              npm install
+              npm run build
+              if command -v pm2 >/dev/null 2>&1; then
+                pm2 restart pos-backend || pm2 start dist/index.js --name pos-backend
+                pm2 save
+              fi
+
+              # Frontend build
+              cd /var/www/pos/frontend
+              npm install
+              npm run build
+
+              # Reload Nginx if installed
+              if command -v nginx >/dev/null 2>&1; then
+                systemctl reload nginx || service nginx reload || true
+              fi
+            fi
