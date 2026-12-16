@@ -154,6 +154,8 @@ const POS = () => {
   // Held Bills State
   const [showHeldBills, setShowHeldBills] = useState(false);
   const [heldBills, setHeldBills] = useState<any[]>([]);
+  const [showHoldModal, setShowHoldModal] = useState(false);
+  const [holdBillName, setHoldBillName] = useState('');
 
   // Navigation state for categories
   const [categories, setCategories] = useState<any[]>([]);
@@ -310,7 +312,7 @@ const POS = () => {
       const isSearchFocused = activeEl.id === 'pos-search';
       
       // If modal is open, let modal handle it
-      if (editingItem || showPayment || showHeldBills || showNewCustomer) return;
+      if (editingItem || showPayment || showHeldBills || showNewCustomer || showHoldModal) return;
 
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         if (!isInput || isSearchFocused) {
@@ -346,7 +348,7 @@ const POS = () => {
 
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
-  }, [currentDisplayedList, searchIndex, editingItem, showPayment, showHeldBills, showNewCustomer, cart.length]);
+  }, [currentDisplayedList, searchIndex, editingItem, showPayment, showHeldBills, showNewCustomer, showHoldModal, cart.length]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -364,8 +366,14 @@ const POS = () => {
       useDialogStore.getState().alert('Message', "Cart is empty!");
       return;
     }
+    setHoldBillName(customer?.name || '');
+    setShowHoldModal(true);
+  };
+
+  const confirmHoldBill = () => {
     const newBill = {
       id: Date.now(),
+      name: holdBillName.trim() || 'Untitled Bill',
       date: new Date().toLocaleString(),
       cart,
       customer,
@@ -377,6 +385,8 @@ const POS = () => {
     setHeldBills(updatedBills);
     localStorage.setItem('held_bills', JSON.stringify(updatedBills));
     clearCart();
+    setShowHoldModal(false);
+    setHoldBillName('');
     useDialogStore.getState().alert('Message', "Bill held successfully!");
   };
 
@@ -1090,6 +1100,47 @@ const POS = () => {
         </div>
       )}
 
+      {/* Hold Bill Name Modal */}
+      {showHoldModal && (
+        <div className="absolute inset-0 rounded-b-xl flex items-center justify-center z-[100] fade-in-up bg-black/20 backdrop-blur-sm">
+          <div className="p-6 rounded-2xl w-full max-w-md bg-white border border-border shadow-2xl">
+            <h2 className="text-xl font-bold mb-2 text-foreground">Hold Invoice</h2>
+            <p className="text-sm text-muted-foreground mb-4">Enter a name or reference for this held invoice.</p>
+            <input
+              type="text"
+              autoFocus
+              placeholder="e.g. Customer Name / Table / Ref"
+              value={holdBillName}
+              onChange={(e) => setHoldBillName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  confirmHoldBill();
+                } else if (e.key === 'Escape') {
+                  setShowHoldModal(false);
+                }
+              }}
+              className="w-full h-11 px-4 rounded-xl border bg-background text-base font-medium focus:ring-2 focus:ring-primary focus:border-primary mb-5"
+            />
+            <div className="flex gap-3 justify-end">
+              <button
+                onClick={() => setShowHoldModal(false)}
+                className="px-5 h-10 rounded-xl border font-semibold text-muted-foreground hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmHoldBill}
+                className="px-6 h-10 rounded-xl font-bold btn-primary"
+              >
+                Hold Bill (Enter)
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Held Bills Modal */}
       {showHeldBills && (
         <div className="absolute inset-0 rounded-b-xl flex items-center justify-center z-[100] fade-in-up bg-black/20 backdrop-blur-sm">
@@ -1103,7 +1154,10 @@ const POS = () => {
                   {heldBills.map((bill) => (
                     <div key={bill.id} className="rounded-xl p-4 flex justify-between items-center transition-all bg-muted/20 border border-border">
                       <div>
-                        <div className="font-bold text-foreground">{bill.date}</div>
+                        <div className="font-bold text-foreground text-base">
+                          {bill.name || 'Untitled Bill'}
+                        </div>
+                        <div className="text-xs text-muted-foreground mt-0.5">{bill.date}</div>
                         <div className="text-xs text-muted-foreground mt-1 font-medium">
                           {bill.cart.length} items · Customer: {bill.customer ? bill.customer.name : 'Walk-in'}
                         </div>
