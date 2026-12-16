@@ -134,7 +134,7 @@ export default function GRNPreviewModal({ grnId, onClose }: GRNPreviewModalProps
 
   return createPortal(
     <div className="fixed inset-0 bg-black/40 backdrop-blur-md flex items-center justify-center z-[10000] p-4">
-      <div className="bg-white border border-border rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
+      <div className="bg-white border border-border rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
         
         {/* Header */}
         <div className="px-6 py-4 border-b border-border flex justify-between items-center bg-muted/30">

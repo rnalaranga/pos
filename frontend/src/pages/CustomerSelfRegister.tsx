@@ -70,7 +70,7 @@ const CustomerSelfRegister = () => {
   if (success) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-primary p-4">
-        <div className="bg-white p-8 rounded-3xl shadow-2xl max-w-md w-full text-center border-t-8 border-t-green-500 animate-in zoom-in-95 duration-300">
+        <div className="bg-white p-8 rounded-lg shadow-2xl max-w-md w-full text-center border-t-8 border-t-green-500 animate-in zoom-in-95 duration-300">
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
             <CheckCircle className="w-10 h-10 text-green-600" />
           </div>
@@ -94,7 +94,7 @@ const CustomerSelfRegister = () => {
         {settings.company_logo ? (
           <img src={settings.company_logo} alt={settings.company_name || 'Logo'} className="max-h-20 object-contain drop-shadow-xl mb-2" />
         ) : (
-          <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-2 border border-white/30 shadow-lg">
+          <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center mb-2 border border-white/30 shadow-lg">
             <User className="w-8 h-8 text-white" />
           </div>
         )}
@@ -123,7 +123,7 @@ const CustomerSelfRegister = () => {
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full h-14 pl-12 pr-4 rounded-2xl border-2 border-slate-100 bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all font-semibold text-slate-800"
+                className="w-full h-14 pl-12 pr-4 rounded-lg border-2 border-slate-100 bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all font-semibold text-slate-800"
                 placeholder="John Doe"
               />
             </div>
@@ -140,7 +140,7 @@ const CustomerSelfRegister = () => {
                 required
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full h-14 pl-12 pr-4 rounded-2xl border-2 border-slate-100 bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all font-semibold text-slate-800"
+                className="w-full h-14 pl-12 pr-4 rounded-lg border-2 border-slate-100 bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all font-semibold text-slate-800"
                 placeholder="077 123 4567"
               />
             </div>
@@ -156,7 +156,7 @@ const CustomerSelfRegister = () => {
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full h-14 pl-12 pr-4 rounded-2xl border-2 border-slate-100 bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all font-semibold text-slate-800"
+                className="w-full h-14 pl-12 pr-4 rounded-lg border-2 border-slate-100 bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all font-semibold text-slate-800"
                 placeholder="john@example.com"
               />
             </div>
@@ -172,7 +172,7 @@ const CustomerSelfRegister = () => {
                 type="text"
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                className="w-full h-14 pl-12 pr-4 rounded-2xl border-2 border-slate-100 bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all font-semibold text-slate-800"
+                className="w-full h-14 pl-12 pr-4 rounded-lg border-2 border-slate-100 bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all font-semibold text-slate-800"
                 placeholder="Colombo, Sri Lanka"
               />
             </div>
@@ -181,7 +181,7 @@ const CustomerSelfRegister = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-14 mt-6 bg-primary text-primary-foreground rounded-2xl font-black text-lg hover:bg-primary/90 transition-all shadow-xl shadow-primary/30 active:scale-95 disabled:opacity-70 disabled:active:scale-100 flex items-center justify-center gap-2"
+            className="w-full h-14 mt-6 bg-primary text-primary-foreground rounded-lg font-black text-lg hover:bg-primary/90 transition-all shadow-xl shadow-primary/30 active:scale-95 disabled:opacity-70 disabled:active:scale-100 flex items-center justify-center gap-2"
           >
             {loading ? (
               <div className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin"></div>

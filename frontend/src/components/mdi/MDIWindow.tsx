@@ -107,7 +107,7 @@ export default function MDIWindow({ win, workspaceRef }: Props) {
         left: win.x, top: win.y,
         width: win.width, height: win.height,
         zIndex: win.zIndex,
-        borderRadius: win.isMaximized ? 0 : 20,
+        borderRadius: win.isMaximized ? 0 : 8,
         overflow: 'hidden',
         background: '#FFFFFF',
         boxShadow: win.isMaximized

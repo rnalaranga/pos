@@ -237,7 +237,7 @@ const Customers = () => {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 min-h-0 overflow-y-auto p-6">
         
         {/* TAB 1: DIRECTORY */}
         {activeTab === 'directory' && (
@@ -622,7 +622,7 @@ const Customers = () => {
       {/* MODALS */}
       {isModalOpen && createPortal(
         <div className="fixed inset-0 bg-black/40 backdrop-blur-md flex items-center justify-center z-[10000] p-4">
-          <div className="bg-white p-6 rounded-2xl shadow-2xl border border-border w-full max-w-lg relative animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white p-6 rounded-lg shadow-2xl border border-border w-full max-w-lg relative animate-in fade-in zoom-in-95 duration-200">
             <h2 className="text-xl font-bold mb-6 text-foreground">{editingId ? 'Edit Customer' : 'Add Customer'}</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div><label className="block text-sm font-medium mb-1">Name *</label><input type="text" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="w-full h-10 px-3 rounded-md border border-input bg-background focus:ring-2 focus:ring-primary" required /></div>
@@ -656,7 +656,7 @@ const Customers = () => {
 
       {ledgerOpen && activeCustomer && createPortal(
         <div className="fixed inset-0 bg-black/40 backdrop-blur-md flex items-center justify-center z-[10000] p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-border w-full max-w-[95vw] h-[95vh] flex flex-col relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-lg shadow-2xl border border-border w-full max-w-[95vw] h-[95vh] flex flex-col relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="p-4 border-b border-border flex justify-between items-center bg-muted/30 shrink-0">
               <h2 className="text-xl font-bold flex items-center gap-2">
                 <FileText className="h-5 w-5" /> 

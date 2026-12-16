@@ -570,7 +570,7 @@ const POS = () => {
   if (!shift) {
     return (
       <div className="flex-1 flex items-center justify-center bg-slate-50 h-full">
-        <div className="bg-white p-8 rounded-2xl shadow-xl max-w-sm w-full text-center">
+        <div className="bg-white p-8 rounded-lg shadow-xl max-w-sm w-full text-center">
           <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="text-2xl font-bold text-blue-600">?</span>
           </div>
@@ -597,7 +597,7 @@ const POS = () => {
     <div className="flex flex-1 gap-4 overflow-hidden h-full">
       {showShiftSummary && shiftSummary && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
-          <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-full">
+          <div className="bg-white rounded-lg w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-full">
             <div className="p-6 bg-slate-50 border-b border-border flex justify-between items-center shrink-0">
               <h2 className="text-xl font-bold">End of Day (Close Shift)</h2>
               <button onClick={() => setShowShiftSummary(false)} className="p-2 hover:bg-slate-200 rounded-full transition-colors"><X className="w-5 h-5" /></button>
@@ -662,7 +662,7 @@ const POS = () => {
       {/* LEFT SIDE - Product Search and Grid */}
       <div className="flex-[3] flex flex-col gap-4 relative min-w-0">
         <form onSubmit={handleSearchSubmit} className="relative shrink-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent rounded-2xl blur-xl opacity-50"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent rounded-lg blur-xl opacity-50"></div>
           <div className="relative flex items-center">
             <Search className="absolute left-4 h-6 w-6 text-primary/60" />
             <input 
@@ -672,7 +672,7 @@ const POS = () => {
               onChange={(e) => setSearchInput(e.target.value)}
               
               placeholder="Search by Barcode, SKU, or Name (F1)" 
-              className="w-full h-14 pl-14 pr-4 text-lg rounded-2xl outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all bg-white/90 backdrop-blur-sm border border-transparent shadow-lg text-foreground font-medium placeholder:text-muted-foreground/60"
+              className="w-full h-14 pl-14 pr-4 text-lg rounded-lg outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all bg-white/90 backdrop-blur-sm border border-transparent shadow-lg text-foreground font-medium placeholder:text-muted-foreground/60"
               autoFocus
             />
           </div>
@@ -687,7 +687,7 @@ const POS = () => {
             <div className="w-[100px] shrink-0 flex flex-col gap-3 overflow-y-auto custom-scrollbar pb-4 pr-1">
               <button 
                 onClick={() => { setSelectedMainCategory(null); setSelectedSubCategory(null); }}
-                className={`w-full aspect-square rounded-2xl flex flex-col items-center justify-center gap-2 transition-all shadow-sm border ${
+                className={`w-full aspect-square rounded-lg flex flex-col items-center justify-center gap-2 transition-all shadow-sm border ${
                   selectedMainCategory === null 
                     ? 'bg-primary text-primary-foreground scale-105 border-primary/50' 
                     : 'bg-white hover:bg-slate-50 border-border text-muted-foreground hover:scale-105'
@@ -703,7 +703,7 @@ const POS = () => {
                 <button 
                   key={`main-${c.id}`}
                   onClick={() => { setSelectedMainCategory(c.id); setSelectedSubCategory(null); }}
-                  className={`w-full aspect-square rounded-2xl flex flex-col items-center justify-center gap-2 transition-all shadow-sm border relative overflow-hidden animate-in fade-in slide-in-from-left-4 duration-300 ${
+                  className={`w-full aspect-square rounded-lg flex flex-col items-center justify-center gap-2 transition-all shadow-sm border relative overflow-hidden animate-in fade-in slide-in-from-left-4 duration-300 ${
                     selectedMainCategory === c.id 
                       ? 'text-white scale-105 border-transparent' 
                       : 'bg-white hover:bg-slate-50 border-border text-muted-foreground hover:scale-105'
@@ -734,7 +734,7 @@ const POS = () => {
               <div className="flex gap-2 overflow-x-auto custom-scrollbar pb-3 shrink-0 mb-1 animate-in slide-in-from-top-4 fade-in duration-300">
                 <button 
                   onClick={() => setSelectedSubCategory(null)}
-                  className={`px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition-all shadow-sm border ${
+                  className={`px-5 py-2.5 rounded-md font-bold text-sm whitespace-nowrap transition-all shadow-sm border ${
                     selectedSubCategory === null 
                       ? 'bg-foreground text-background border-transparent' 
                       : 'bg-white hover:bg-slate-50 border-border text-muted-foreground'
@@ -746,7 +746,7 @@ const POS = () => {
                   <button 
                     key={`sub-${sub.id}`}
                     onClick={() => setSelectedSubCategory(sub.id)}
-                    className={`px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition-all shadow-sm border ${
+                    className={`px-5 py-2.5 rounded-md font-bold text-sm whitespace-nowrap transition-all shadow-sm border ${
                       selectedSubCategory === sub.id 
                         ? 'bg-foreground text-background border-transparent' 
                         : 'bg-white hover:bg-slate-50 border-border text-muted-foreground'
@@ -759,7 +759,7 @@ const POS = () => {
             )}
 
             {/* Product Grid */}
-            <div className="flex-1 rounded-2xl overflow-y-auto custom-scrollbar">
+            <div className="flex-1 rounded-lg overflow-y-auto custom-scrollbar">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 content-start pb-4">
                 {currentDisplayedList.map((p, idx) => (
                     <div 
@@ -791,7 +791,7 @@ const POS = () => {
       <div className="w-[380px] flex-[2] max-w-[420px] flex flex-col gap-3 shrink-0">
         
         {/* Cart Items List */}
-        <div className="flex-1 rounded-2xl flex flex-col overflow-hidden bg-white border border-border shadow-sm">
+        <div className="flex-1 rounded-lg flex flex-col overflow-hidden bg-white border border-border shadow-sm">
           <div className="p-3 font-bold text-xs tracking-wide flex justify-between items-center bg-muted/30 border-b border-border text-muted-foreground">
             <span>CART ({cart.length})</span>
             {cart.length > 0 && (
@@ -799,7 +799,7 @@ const POS = () => {
             )}
           </div>
           
-          <div className="flex-1 overflow-y-auto p-2 custom-scrollbar flex flex-col gap-2">
+          <div className="flex-1 min-h-0 overflow-y-auto p-2 custom-scrollbar flex flex-col gap-2">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-muted-foreground text-center p-4">
                 <div style={{ fontSize: 48, marginBottom: 12, opacity: 0.5 }}>🛒</div>
@@ -905,7 +905,7 @@ const POS = () => {
         </div>
 
         {/* Totals */}
-        <div className="rounded-2xl p-3 flex flex-col shrink-0 bg-gradient-to-br from-primary/5 to-transparent border border-primary/10 shadow-md relative overflow-hidden">
+        <div className="rounded-lg p-3 flex flex-col shrink-0 bg-gradient-to-br from-primary/5 to-transparent border border-primary/10 shadow-md relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
           
           <div className="space-y-2 font-semibold text-foreground relative z-10">
@@ -1007,7 +1007,7 @@ const POS = () => {
               }
             }}
             disabled={cart.length === 0}
-            className="h-14 rounded-2xl font-bold text-lg transition-all hover:scale-[0.98] flex items-center justify-center disabled:opacity-50 disabled:scale-100 btn-primary shadow-lg hover:shadow-xl"
+            className="h-14 rounded-lg font-bold text-lg transition-all hover:scale-[0.98] flex items-center justify-center disabled:opacity-50 disabled:scale-100 btn-primary shadow-lg hover:shadow-xl"
           >
             <Banknote className="h-5 w-5 mr-2 opacity-80" />
             <span className="tracking-wide">Place Order • {currencySymbol}{grandTotal.toFixed(2)}</span>
@@ -1018,10 +1018,10 @@ const POS = () => {
       {/* Payment Modal */}
       {showPayment && (
         <div className="absolute inset-0 rounded-b-xl flex items-center justify-center z-[100] fade-in-up bg-black/20 backdrop-blur-sm">
-          <div className="p-8 rounded-3xl w-full max-w-md bg-white border border-border shadow-2xl relative">
+          <div className="p-8 rounded-lg w-full max-w-md bg-white border border-border shadow-2xl relative">
             <h2 className="text-2xl font-bold mb-6 text-center text-foreground">Complete Payment</h2>
             
-            <div className="mb-6 p-5 rounded-2xl flex flex-col gap-1 items-center bg-muted/30 border border-border">
+            <div className="mb-6 p-5 rounded-lg flex flex-col gap-1 items-center bg-muted/30 border border-border">
               {totalDiscount > 0 && (
                 <span className="font-bold text-sm text-green-600 line-through opacity-70">
                   {currencySymbol}{(grandTotal + totalDiscount).toFixed(2)}
@@ -1103,7 +1103,7 @@ const POS = () => {
       {/* Hold Bill Name Modal */}
       {showHoldModal && (
         <div className="absolute inset-0 rounded-b-xl flex items-center justify-center z-[100] fade-in-up bg-black/20 backdrop-blur-sm">
-          <div className="p-6 rounded-2xl w-full max-w-md bg-white border border-border shadow-2xl">
+          <div className="p-6 rounded-lg w-full max-w-md bg-white border border-border shadow-2xl">
             <h2 className="text-xl font-bold mb-2 text-foreground">Hold Invoice</h2>
             <p className="text-sm text-muted-foreground mb-4">Enter a name or reference for this held invoice.</p>
             <input
@@ -1144,7 +1144,7 @@ const POS = () => {
       {/* Held Bills Modal */}
       {showHeldBills && (
         <div className="absolute inset-0 rounded-b-xl flex items-center justify-center z-[100] fade-in-up bg-black/20 backdrop-blur-sm">
-          <div className="p-8 rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col bg-white border border-border shadow-2xl relative">
+          <div className="p-8 rounded-lg w-full max-w-2xl max-h-[80vh] flex flex-col bg-white border border-border shadow-2xl relative">
             <h2 className="text-2xl font-bold mb-4 border-b border-border pb-4 text-foreground">Recall Held Bills</h2>
             <div className="flex-1 overflow-auto custom-scrollbar pr-2 mt-2">
               {heldBills.length === 0 ? (
@@ -1203,7 +1203,7 @@ const POS = () => {
       {/* New Customer Modal */}
       {showNewCustomer && (
         <div className="absolute inset-0 rounded-b-xl flex items-center justify-center z-[110] fade-in-up bg-black/20 backdrop-blur-sm">
-          <div className="p-8 rounded-3xl w-full max-w-sm bg-white border border-border shadow-2xl relative">
+          <div className="p-8 rounded-lg w-full max-w-sm bg-white border border-border shadow-2xl relative">
             <h2 className="text-2xl font-bold mb-6 text-center text-foreground">New Customer</h2>
             <form onSubmit={handleCreateCustomer} className="space-y-4">
               <div>
@@ -1233,7 +1233,7 @@ const POS = () => {
 
       {editingItem && (
         <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-card w-full max-w-sm rounded-2xl shadow-xl border overflow-hidden flex flex-col relative animate-in zoom-in-95 duration-200">
+          <div className="bg-card w-full max-w-sm rounded-lg shadow-xl border overflow-hidden flex flex-col relative animate-in zoom-in-95 duration-200">
             <div className="p-5 border-b bg-muted/30">
               <h3 className="font-bold text-lg leading-tight">{editingItem.name}</h3>
               <p className="text-sm text-muted-foreground mt-1">SKU: {editingItem.sku}</p>
@@ -1327,7 +1327,7 @@ const POS = () => {
       )}
       {showColorPicker && pendingSelectiveItem && (
         <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-card w-full max-w-sm rounded-2xl shadow-xl border overflow-hidden flex flex-col relative animate-in zoom-in-95 duration-200">
+          <div className="bg-card w-full max-w-sm rounded-lg shadow-xl border overflow-hidden flex flex-col relative animate-in zoom-in-95 duration-200">
             <div className="p-5 border-b bg-muted/30 flex justify-between items-center">
               <h3 className="font-bold text-lg leading-tight">Select Color</h3>
               <button onClick={() => { setShowColorPicker(false); setPendingSelectiveItem(null); }} className="text-muted-foreground hover:text-foreground">✕</button>

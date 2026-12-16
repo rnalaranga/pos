@@ -392,14 +392,14 @@ const Products = () => {
           </div>
           
           {/* Scrollable Form Body */}
-          <div className="flex-1 overflow-y-auto custom-scrollbar bg-slate-50/50">
+          <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar bg-slate-50/50">
             <div className="max-w-[1200px] mx-auto p-8 pt-12 pb-48">
               <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 
                 {/* Left Column */}
                 <div className="lg:col-span-2 space-y-8">
                   {/* Basic Info Card */}
-                  <div className="bg-white p-8 rounded-2xl border border-border shadow-sm">
+                  <div className="bg-white p-8 rounded-lg border border-border shadow-sm">
                     <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
                       <div className="w-1.5 h-5 bg-primary rounded-full"></div> Basic Information
                     </h3>
@@ -463,7 +463,7 @@ const Products = () => {
 
                   {/* Consumed Materials Card */}
                   {formData.is_service && (
-                    <div className="bg-white p-8 rounded-2xl border border-primary/20 shadow-sm shadow-primary/5 animate-in slide-in-from-top-4 fade-in duration-300 relative">
+                    <div className="bg-white p-8 rounded-lg border border-primary/20 shadow-sm shadow-primary/5 animate-in slide-in-from-top-4 fade-in duration-300 relative">
                       <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-tr-2xl rounded-bl-[100px] -z-0"></div>
                       <div className="relative z-10">
                         <div className="flex justify-between items-center mb-6">
@@ -565,7 +565,7 @@ const Products = () => {
                 {/* Right Column */}
                 <div className="space-y-8">
                   {/* Pricing Card */}
-                  <div className="bg-white p-8 rounded-2xl border border-border shadow-sm">
+                  <div className="bg-white p-8 rounded-lg border border-border shadow-sm">
                     <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
                       <div className="w-1.5 h-5 bg-green-500 rounded-full"></div> Pricing
                     </h3>
@@ -595,7 +595,7 @@ const Products = () => {
                   </div>
 
                   {/* Inventory & Options Card */}
-                  <div className="bg-white p-8 rounded-2xl border border-border shadow-sm">
+                  <div className="bg-white p-8 rounded-lg border border-border shadow-sm">
                     <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
                       <div className="w-1.5 h-5 bg-amber-500 rounded-full"></div> Inventory & Type
                     </h3>
@@ -641,7 +641,7 @@ const Products = () => {
       {/* Import Modal */}
       {isImportModalOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-card text-card-foreground w-full max-w-md rounded-2xl shadow-xl overflow-hidden animate-in zoom-in-95 duration-200">
+          <div className="bg-card text-card-foreground w-full max-w-md rounded-lg shadow-xl overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="px-6 py-4 border-b border-border flex justify-between items-center bg-slate-50">
               <h2 className="text-lg font-bold">Import Products</h2>
               <button onClick={() => setIsImportModalOpen(false)} className="text-muted-foreground hover:text-foreground">

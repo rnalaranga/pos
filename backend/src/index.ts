@@ -19,6 +19,8 @@ import reportRoutes from './routes/reportRoutes';
 import settingsRoutes from './routes/settingsRoutes';
 import warehouseRoutes from './routes/warehouseRoutes';
 import financeRoutes from './routes/financeRoutes';
+import purchaseOrderRoutes from './routes/purchaseOrderRoutes';
+import { runAutoMigrations } from './config/migrate';
 
 dotenv.config();
 
@@ -48,6 +50,7 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/warehouses', warehouseRoutes);
 app.use('/api/finance', financeRoutes);
+app.use('/api/purchase-orders', purchaseOrderRoutes);
 
 // Socket.io for real-time updates (e.g. inventory alerts)
 io.on('connection', (socket) => {
@@ -65,6 +68,7 @@ httpServer.listen(PORT, async () => {
     const connection = await db.getConnection();
     console.log('Connected to MySQL database.');
     connection.release();
+    await runAutoMigrations();
   } catch (error) {
     console.error('Failed to connect to database:', error);
   }

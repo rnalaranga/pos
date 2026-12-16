@@ -1,8 +1,19 @@
 import express from 'express';
 import { protect, adminOnly } from '../middlewares/authMiddleware';
-import { getSuppliers, createSupplier, updateSupplier, deleteSupplier, addSupplierPayment, getSupplierLedger } from '../controllers/supplierController';
+import {
+  getSuppliers,
+  createSupplier,
+  updateSupplier,
+  deleteSupplier,
+  addSupplierPayment,
+  getSupplierLedger,
+  getSupplierBills,
+  getAPAging,
+} from '../controllers/supplierController';
 
 const router = express.Router();
+
+router.get('/ap-aging', protect, getAPAging);
 
 router.route('/')
   .get(protect, getSuppliers)
@@ -14,5 +25,6 @@ router.route('/:id')
 
 router.post('/:id/payments', protect, addSupplierPayment);
 router.get('/:id/ledger', protect, getSupplierLedger);
+router.get('/:id/bills', protect, getSupplierBills);
 
 export default router;
