@@ -1198,6 +1198,7 @@ const POS = () => {
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         e.preventDefault();
+                        e.stopPropagation();
                         handleSaveItem();
                       }
                     }}
@@ -1220,6 +1221,7 @@ const POS = () => {
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') {
                           e.preventDefault();
+                          e.stopPropagation();
                           handleSaveItem();
                         }
                       }}
@@ -1241,6 +1243,7 @@ const POS = () => {
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') {
                           e.preventDefault();
+                          e.stopPropagation();
                           handleSaveItem();
                         }
                       }}
