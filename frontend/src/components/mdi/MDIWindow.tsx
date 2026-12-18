@@ -2,6 +2,7 @@ import { useRef, useCallback } from 'react';
 import { Copy, X } from 'lucide-react';
 import { useWindowStore, type WinState } from '../../store/windowStore';
 import { ModuleRenderer } from './modules';
+import { isSeasonalSnowActive } from '../layout/SeasonalSnow';
 
 type ResizeDir = 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'nw';
 
@@ -99,6 +100,7 @@ export default function MDIWindow({ win, workspaceRef }: Props) {
   };
 
   if (win.isMinimized) return null;
+  const showSantaHat = isSeasonalSnowActive();
 
   return (
     <div
@@ -108,7 +110,7 @@ export default function MDIWindow({ win, workspaceRef }: Props) {
         width: win.width, height: win.height,
         zIndex: win.zIndex,
         borderRadius: win.isMaximized ? 0 : 8,
-        overflow: 'hidden',
+        overflow: 'visible',
         background: '#FFFFFF',
         boxShadow: win.isMaximized
           ? 'none'
@@ -117,6 +119,37 @@ export default function MDIWindow({ win, workspaceRef }: Props) {
       }}
       onMouseDown={() => focusWindow(win.id)}
     >
+      {/* Seasonal Santa Hat on top-left corner */}
+      {showSantaHat && (
+        <svg
+          width="34"
+          height="30"
+          viewBox="0 0 40 36"
+          fill="none"
+          className={`pointer-events-none absolute z-30 drop-shadow-sm ${
+            win.isMaximized ? 'top-0 left-0' : '-top-3.5 -left-2.5 -rotate-12'
+          }`}
+          aria-hidden="true"
+        >
+          {/* Red hat body */}
+          <path
+            d="M7 24 C9 12, 18 4, 29 6 C32 7, 34 10, 32 14 C27 12, 24 16, 25 24 Z"
+            fill="#DC2626"
+            stroke="#B91C1C"
+            strokeWidth="1"
+          />
+          {/* White fluffy brim */}
+          <rect x="4" y="22" width="23" height="6.5" rx="3.25" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
+          {/* White pom-pom */}
+          <circle cx="33" cy="12" r="4" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
+        </svg>
+      )}
+
+      {/* Inner clipped window shell */}
+      <div
+        className="w-full h-full flex flex-col overflow-hidden"
+        style={{ borderRadius: win.isMaximized ? 0 : 8 }}
+      >
       {/* ── RESIZE HANDLES ── */}
       {!win.isMaximized && (
         <>
@@ -258,6 +291,7 @@ export default function MDIWindow({ win, workspaceRef }: Props) {
         style={{ fontSize: '13px', background: '#F8FAFC' }}
       >
         <ModuleRenderer module={win.module} win={win} />
+      </div>
       </div>
     </div>
   );

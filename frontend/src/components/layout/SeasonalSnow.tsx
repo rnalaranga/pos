@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-function isSeasonalSnowActive(now = new Date()): boolean {
+export function isSeasonalSnowActive(now = new Date()): boolean {
   // Active throughout December up to and including December 28.
   // Automatically hides after December 28 (Dec 29 onwards).
   return now.getMonth() === 11 && now.getDate() <= 28;
