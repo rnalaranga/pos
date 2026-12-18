@@ -4,6 +4,7 @@ import Layout from './components/layout/Layout';
 import Login from './pages/Login';
 import CustomerSelfRegister from './pages/CustomerSelfRegister';
 import { useAuthStore } from './store/authStore';
+import SeasonalSnow from './components/layout/SeasonalSnow';
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { token, isLoading } = useAuthStore();
@@ -24,7 +25,9 @@ function App() {
   }, [checkAuth]);
 
   return (
-    <Router>
+    <>
+      <SeasonalSnow />
+      <Router>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register-customer" element={<CustomerSelfRegister />} />
@@ -37,6 +40,7 @@ function App() {
         } />
       </Routes>
     </Router>
+    </>
   );
 }
 
