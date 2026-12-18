@@ -2,6 +2,7 @@ import { useDialogStore } from '../../store/dialogStore';
 import { useState, useRef, useEffect } from 'react';
 import { useWindowStore, MODULE_REGISTRY, type ModuleKey } from '../../store/windowStore';
 import { useAuthStore } from '../../store/authStore';
+import { useSettingsStore } from '../../store/settingsStore';
 import { useNavigate } from 'react-router-dom';
 
 interface MenuItem {
@@ -18,6 +19,7 @@ export default function MenuBar() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const { openWindow, windows, cascadeWindows, tileHorizontal, tileVertical, closeAll } = useWindowStore();
   const { logout, user } = useAuthStore();
+  const { settings } = useSettingsStore();
   const navigate = useNavigate();
   const ref = useRef<HTMLDivElement>(null);
 
@@ -93,17 +95,27 @@ export default function MenuBar() {
         className="flex items-center gap-1.5 mr-4 pr-4"
         style={{ borderRight: '1px solid rgba(0,0,0,0.08)' }}
       >
-        <div
-          style={{
-            width: 16, height: 16, borderRadius: 4,
-            background: '#26316C',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 9, fontWeight: 900, color: 'white',
-          }}
-        >E</div>
-        <span style={{ fontSize: 11, fontWeight: 800, color: '#475569', letterSpacing: '0.05em' }}>
-          EPOS
-        </span>
+        {settings.company_logo ? (
+          <img
+            src={settings.company_logo}
+            alt={settings.company_name || 'QOA'}
+            className="h-5 max-w-[90px] object-contain"
+          />
+        ) : (
+          <>
+            <div
+              style={{
+                width: 16, height: 16, borderRadius: 4,
+                background: '#26316C',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: 8, fontWeight: 900, color: 'white',
+              }}
+            >Q</div>
+            <span style={{ fontSize: 11, fontWeight: 800, color: '#475569', letterSpacing: '0.05em' }}>
+              QOA
+            </span>
+          </>
+        )}
       </div>
 
       {/* Menu items */}
